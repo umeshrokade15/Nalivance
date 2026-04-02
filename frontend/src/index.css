@@ -1,0 +1,51 @@
+:root {
+  --primary: #745b00;
+  --on-primary: #ffffff;
+  --secondary: #5f5e5e;
+  --on-secondary: #ffffff;
+  --background: #f9f9f9;
+  --surface: #f9f9f9;
+  --surface-container: #eeeeee;
+  --surface-container-high: #e8e8e8;
+  --surface-container-low: #f3f3f3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-highest: #e2e2e2;
+  --primary-container: #d5af37;
+  --inverse-primary: #eac249;
+
+  --tertiary: #415ba4;
+  --tertiary-container: #97b0ff;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+
+  --outline: #7f7663;
+  --outline-variant: #d0c5af;
+
+  --on-surface: #1a1c1c;
+  --on-background: #1a1c1c;
+
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 12px;
+
+  --letter-spacing-lg:0.1em;
+
+}
+h1, h2, h3 {
+  font-family: var(--font-headline);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
