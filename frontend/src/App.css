@@ -1,0 +1,7 @@
+ul{
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    font-family: "Manrope", sans-serif;
+    cursor:default;
+}

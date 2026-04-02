@@ -24,16 +24,11 @@
     width: auto;
 }
 nav ul{
-    list-style: none;
-    display: flex;
-    gap: 1rem;
-    font-family: "Manrope", sans-serif;
     letter-spacing: var(--letter-spacing-lg); 
     color: #57534e;
     transition: color 0.2s ease;
-    cursor:default;
 }
-nav ul:hover {
+nav ul li:hover {
   color: #1c1917;
 }
 
