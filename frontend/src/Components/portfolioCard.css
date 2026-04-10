@@ -1,0 +1,33 @@
+.portfoliocard-element{
+    max-width: 300px;
+    background-color: var(--surface-container-high);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem 2rem;
+    gap: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.portfoliocard-element:hover{
+    background-color: var(--surface-container-highest);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+
+}
+#card-title{
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+#card-subtitle{
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-sm);
+}
+a{
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+}

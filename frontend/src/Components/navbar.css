@@ -1,6 +1,6 @@
 .navbar-div{
     width :100%;
-    position: fixed;
+    position: relative;
     top: 0;
     display: flex;
     background-color:aquamarine;

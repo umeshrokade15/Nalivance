@@ -1,0 +1,19 @@
+.portfolio-element{
+    background-color: var(--surface);
+    padding : 6rem 1rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap : 1rem;
+}
+/* .portfolio-cards:hover{
+    transform: translateY(-10px);
+} */
+
+.portfolio-cards{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5rem;
+    margin-top: 3rem;
+    justify-content: space-around;
+}

@@ -5,3 +5,14 @@ ul{
     font-family: "Manrope", sans-serif;
     cursor:default;
 }
+p{
+    color: var(--secondary);
+    font-size: 1rem;  
+}
+.section-title{
+    font-size: 0.9rem;
+    font-weight: 700;
+    /* letter-spacing: var(--letter-spacing-sm); */
+    color: var(--primary);
+    font-style: bold;
+}
