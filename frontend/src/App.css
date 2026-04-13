@@ -10,9 +10,9 @@ p{
     font-size: 1rem;  
 }
 .section-title{
-    font-size: 0.9rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    /* letter-spacing: var(--letter-spacing-sm); */
+    letter-spacing: var(--letter-spacing-sm);
     color: var(--primary);
     font-style: bold;
 }
