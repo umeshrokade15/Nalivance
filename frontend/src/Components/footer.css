@@ -1,5 +1,9 @@
 .footer-element{
+<<<<<<< HEAD
     /* position: fixed; */
+=======
+    position: relative;
+>>>>>>> c4360f2cb101c3177d2f435ed0648d9f3ea4073e
     bottom: 0;
     display: flex;
     justify-content: space-between;
@@ -24,6 +28,7 @@
 }
 .footer-element-right{
     padding-top: 2rem;
+    transition: 0.3s ease;
 }
 #footer-name{
     font-size: 1.25rem;
