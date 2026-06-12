@@ -3,14 +3,14 @@
     position: relative;
     top: 0;
     display: flex;
-    background-color:aquamarine;
+    background-color: #1F2937;
     align-items: center;
     height: 65px;
     justify-content: space-between;
     backdrop-filter: blur(24px);
     box-shadow: 0 20px 25px rgba(28, 25, 23, 0.05);
-    padding: 1rem;
-    padding-left: 1rem;
+    padding: 2rem 50px ;
+
 }
 .navbar-div-right{
     display: flex;
@@ -20,7 +20,7 @@
 }
 .navbar-div img{
     display: flex;
-    height: 50px;
+    height: 60px;
     width: auto;
 }
 .nav-link{

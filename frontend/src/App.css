@@ -15,4 +15,8 @@ p{
     letter-spacing: var(--letter-spacing-sm);
     color: var(--primary);
     font-style: bold;
+    text-transform: uppercase;
+}
+.about-element-text{
+    line-height: 22px;
 }
