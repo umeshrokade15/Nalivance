@@ -11,9 +11,9 @@ const navbar = () => {
           <nav>
               <ul>
                   <li><Link to="footer-element" smooth={true} className='nav-link'>HOME</Link></li>
-                  <li><Link to="about-element" smooth={true} className='nav-link'>SERVICES</Link></li>
+                  <li><Link to="services" smooth={true} className='nav-link'>SERVICES</Link></li>
                   <li><Link to="portfolio-element" smooth={true} className='nav-link'>PORTFOLIO</Link></li>
-                  <li><Link to="footer-element" smooth={true} className='nav-link'>APPROCH</Link></li>
+                  <li><Link to="methodology" smooth={true} className='nav-link'>APPROCH</Link></li>
                   <li><Link to="about-element" smooth={true} className='nav-link'>ABOUT</Link></li> 
               </ul>
           </nav>

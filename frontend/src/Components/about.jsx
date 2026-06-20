@@ -21,7 +21,7 @@ const about = () => {
         </div>
         <div className="about-cards">
           <h3 className='about-heading'>Our Core Values</h3>
-          <ul class="space-y-4">
+          <ul className="space-y-4">
             <li>
               <span className="icon-check">check_circle</span>
                <span className='check-element-text'><p>Clear communication and honest feedback at every stage.</p></span>

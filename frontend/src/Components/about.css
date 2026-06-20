@@ -1,6 +1,6 @@
 .about-element{
     background-color: var(--surface);
-    padding : 1rem 50px;
+    padding : 6rem 50px 6rem;
     display: flex;
     flex-direction: column;
     gap : 1rem;
