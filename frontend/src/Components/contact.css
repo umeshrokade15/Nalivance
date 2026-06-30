@@ -6,13 +6,7 @@
   padding:  2rem 50px 2rem;
   background: var(--background);
 }
-.contact-label {
-  color: var(--primary);
-  font-size: 3.7rem;
-  letter-spacing: var(--letter-spacing-sm);
-  display: block;
-  margin-top: 0.2rem;
-}
+
 .contact-icon{
   width: 64px;
   height: 64px;
@@ -143,9 +137,6 @@
 
 @media (max-width: 1200px) {
 
-  .contact-label {
-    font-size: 3rem;
-  }
   #arrow-icon {
     width: 84px;
     height: 84px;
@@ -157,10 +148,7 @@
   .contact-element {
     padding: 4rem 24px 2rem;
   }
-  .contact-label {
-    font-size: 2.5rem;
-    line-height: 1.1;
-  }
+
   .contact-grid {
     flex-direction: column;
     gap: 1.5rem;
@@ -200,9 +188,7 @@
   .contact-element {
     padding: 3rem 18px 2rem;
   }
-  .contact-label {
-    font-size: 2rem;
-  }
+
   .contact-info {
     padding: 1.5rem;
     min-height: 190px;

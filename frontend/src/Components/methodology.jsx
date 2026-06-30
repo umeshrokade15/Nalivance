@@ -1,36 +1,113 @@
-import './methodology.css'
-import React from 'react'
+import "./methodology.css";
 
-const methodology = () => {
-  return ( 
-   <section className='methodology'>
-    <span className='section-title'>The Methodology</span>
-    <h1>Structured, Transparent, Guranteed.</h1>
-    <div className='methodology-cards'>
-      <div className='methodology-card'>
-        <h3>The Client-Centric Process</h3>
-        <p className='about-element-text'>We follow a lean, iterative Agile methodology for maximum flexibility and transparency.</p>
+const Methodology = () => {
+  return (
+    <section className="methodology">
+
+      <div className="methodology-header">
+        <span className="section-title">THE METHODOLOGY</span>
+
+        <h1 className="methodology-title">
+          Structured, Transparent, Guaranteed.
+        </h1>
+      </div>
+
+      <div className="methodology-cards">
+
+        <div className="methodology-card">
+          <h3>The Client-Centric Process</h3>
+
+          <div className="card-line"></div>
+
+          <p>
+            We follow a lean, iterative Agile methodology for maximum
+            flexibility and transparency.
+          </p>
         </div>
-      <div className='methodology-card'>
-        <h3>Our Quality Guarantee</h3>
-        <p className='about-element-text'>We Stand By Our Code. We prioritize clean, well-documented code and comprehensive testing. We offer a 30-day post-launch warranty on all custom development to ensure stability and immediate support.</p>
+
+        <div className="methodology-card">
+          <h3>Our Quality Guarantee</h3>
+
+          <div className="card-line"></div>
+
+          <p>
+            We prioritize clean, well-documented code and comprehensive
+            testing. Every solution undergoes rigorous quality assurance and is
+            backed by a 30-day post-launch warranty.
+          </p>
         </div>
-      <div className='methodology-card'>
-        <h3>Technology Stack Confidence</h3>
-        <p className='about-element-text'>Modern Tools for Future-Proof Solutions. We select technology based on performance, scalability, and security. We leverage Python, React/Vue, Node.js, and leading cloud infrastructure to build solutions that will last.</p>
+
+        <div className="methodology-card">
+          <h3>Technology Stack Confidence</h3>
+
+          <div className="card-line"></div>
+
+          <p>
+            We select technology based on scalability, performance and
+            maintainability using modern frameworks and cloud infrastructure.
+          </p>
         </div>
-    </div>
 
-    <h1 className='heading-m'>APPORACH</h1>
+      </div>
 
-    <div className='steps'>
-      <div className='step'>Step 1: Discovery & Strategy: Define the problem and map the technical solution.</div>
-      <div className='step'>Step 2: Prototype & Design: Create clickable wireframes and high-fidelity UI/UX</div>
-      <div className='step'>Step 3: Development Sprints: Build in short cycles, sharing progress every two weeks.</div>
-      <div className='step'>Step 4: Quality Assurance & Launch: Rigorous testing and secure, smooth deployment.</div>
-    </div>
-   </section>
-  )
-}
+      <div className="approach-header">
 
-export default methodology
+        <div className="divider"></div>
+
+        <h2>APPROACH</h2>
+
+        <div className="divider"></div>
+
+      </div>
+
+      <p className="approach-subtitle">
+        A clear, step-by-step process that ensures quality and delivers
+        results.
+      </p>
+
+      <div className="approach-grid">
+
+        <div className="approach-card">
+
+          <span className="step-number">STEP 1</span>
+          <div className="card-line"></div>
+          <h3>Discover & Strategy</h3>
+          <p>
+            Define the problem and map the technical solution.
+          </p>
+        </div>
+        <div className="arrow">›</div>
+        <div className="approach-card">
+
+          <span className="step-number">STEP 2</span>
+          <div className="card-line"></div>
+          <h3>Prototype & Design</h3>
+          <p>
+            Create clickable wireframes and high-fidelity UI/UX.
+          </p>
+        </div>
+        <div className="arrow">›</div>
+
+        <div className="approach-card">
+          <span className="step-number">STEP 3</span>
+          <div className="card-line"></div>
+          <h3>Development Sprints</h3>
+          <p>
+            Build in short cycles while sharing progress every two weeks.
+          </p>
+        </div>
+        <div className="arrow">›</div>
+        <div className="approach-card">
+          <span className="step-number">STEP 4</span>
+          <div className="card-line"></div>
+          <h3>QA & Launch</h3>
+          <p>
+            Rigorous testing followed by a secure, smooth deployment.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Methodology;

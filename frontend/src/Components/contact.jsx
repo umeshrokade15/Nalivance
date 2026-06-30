@@ -21,7 +21,7 @@ const contact = () => {
         <h1>
           Let's Build Something
           <br/>
-          <span className='contact-label'>Extraordinary</span>
+          <span className='label'>Extraordinary</span>
         </h1>
         
         <p>

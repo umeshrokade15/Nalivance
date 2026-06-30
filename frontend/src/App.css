@@ -9,14 +9,50 @@ p{
     color: var(--secondary);
     font-size: 1rem;  
 }
-.section-title{
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: var(--letter-spacing-sm);
-    color: var(--primary);
-    font-style: bold;
-    text-transform: uppercase;
+.section-title {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-lg);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--primary-container);
+  margin-top: 8px;
+  border-radius: 10px;
 }
 .about-element-text{
     line-height: 22px;
+}
+.label {
+  color: var(--primary);
+  font-size: 3.7rem;
+  letter-spacing: var(--letter-spacing-sm);
+  display: block;
+  margin-top: 0.2rem;
+}
+@media (max-width: 1200px) {
+  .label {
+    font-size: 3rem;
+  }
+}
+@media (max-width: 768px) {
+
+  .label {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+}
+@media (max-width: 480px) {
+
+  .label {
+    font-size: 2rem;
+  }
 }
