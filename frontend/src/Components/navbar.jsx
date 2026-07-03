@@ -1,26 +1,88 @@
-import './navbar.css'
-import logo from '../assets/Nalivance colour Logo f.png'
-import React from 'react'
-import { Link, Element } from 'react-scroll'
+import "./navbar.css";
+import logo from "../assets/Nalivance Black Logo.svg";
+import React, { useState } from "react";
+import { Link } from "react-scroll";
 
-const navbar = () => {
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <div className='navbar-div'>
-        <img src={logo} alt='logo' /> 
-        <div className='navbar-div-right'>
-          <nav>
-              <ul>
-                  <li><Link to="footer-element" smooth={true} className='nav-link'>HOME</Link></li>
-                  <li><Link to="services" smooth={true} className='nav-link'>SERVICES</Link></li>
-                  <li><Link to="portfolio-element" smooth={true} className='nav-link'>PORTFOLIO</Link></li>
-                  <li><Link to="methodology" smooth={true} className='nav-link'>APPROCH</Link></li>
-                  <li><Link to="about-element" smooth={true} className='nav-link'>ABOUT</Link></li> 
-              </ul>
-          </nav>
-          <button id='contact-btn'>CONTACT</button>
-        </div>
-    </div>
-  )
-}
+    <header className="navbar-div">
 
-export default navbar
+      <div className="navbar-logo">
+        <img src={logo} alt="Nalivance Logo" />
+      </div>
+
+      <div className="navbar-div-right">
+
+        <nav className={menuOpen ? "nav-open" : ""}>
+          <ul>
+            <li>
+              <Link to="footer-element" smooth duration={500} spy
+                activeClass="active-link" offset={-90}
+                className="nav-link" onClick={closeMenu}>
+                HOME
+              </Link>
+            </li>
+            <li>
+              <Link to="services" smooth duration={500} spy
+                activeClass="active-link" offset={-60}
+                className="nav-link" onClick={closeMenu}>
+                SERVICES
+              </Link>
+            </li>
+            <li>
+              <Link to="portfolio" smooth duration={500} spy
+                activeClass="active-link" offset={-90}
+                className="nav-link" onClick={closeMenu}>
+                PORTFOLIO
+              </Link>
+            </li>
+            <li>
+              <Link to="methodology" smooth duration={500} spy
+                activeClass="active-link" offset={-90}
+                className="nav-link" onClick={closeMenu}>
+                APPROACH
+              </Link>
+            </li>
+            <li>
+              <Link to="about" smooth duration={500} spy
+                activeClass="active-link" offset={-50}
+                className="nav-link" onClick={closeMenu}>
+                ABOUT
+              </Link>
+            </li>
+
+            <li className="mobile-contact-link">
+              <Link to="contact-element" smooth duration={500}
+                offset={-90} className="nav-link" onClick={closeMenu}>
+                CONTACT
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <Link to="contact-element" smooth duration={500} offset={-90} className="contact-btn-link">
+          <button id="contact-btn">
+            CONTACT <span className="contact-arrow">→</span>
+          </button>
+        </Link>
+
+        <button
+          className="hamburger"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Toggle menu"
+        >
+          <span className={`ham-line ${menuOpen ? "open" : ""}`} />
+          <span className={`ham-line ${menuOpen ? "open" : ""}`} />
+          <span className={`ham-line ${menuOpen ? "open" : ""}`} />
+        </button>
+
+      </div>
+
+    </header>
+  );
+};
+
+export default Navbar;

@@ -1,51 +1,56 @@
-import React from 'react'
-import './portfolio.css'
-import PortfolioCard from './portfolioCard'
+import { useState, useEffect } from "react";
+import "./portfolio.css";
+import PortfolioCard from "./PortfolioCard";
+import portfolioData from "./portfolioData";
 
-const portfolio = () => {
+const Portfolio = () => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 670);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const visibleProjects =
+    isMobile && !expanded ? portfolioData.slice(0, 2) : portfolioData;
+
   return (
-    <div className='portfolio-element'>
-        <span className='section-title'>PORTFOLIO</span>
-        <div>
-        <h1>Real Solution. Proven Scale</h1>  
-        </div>
-        <p>A showcase of digital architectures we've brought to life—where precision meets aesthetic perfection.</p>
-      <div className="portfolio-cards">
-        <PortfolioCard title="Autopilot" 
-        subtitle="Marketing Automation" 
-        description="A sleek and interactive platform that allows businesses to automate customer journeys using visual flowcharts." 
-        link="https://autopilot.io/"/>
-        <PortfolioCard title="FE Group" 
-        subtitle="Corporate / Industrial" 
-        description="Global industrial solutions provider site built with multilingual support, animation-driven UI, and structured service depth." 
-        link="https://fe.group/"/>
-        <PortfolioCard title="Midwam" 
-        subtitle="Creative Tech / Events" 
-        description="Combining immersive visuals with a clean interface to present exhibitions, VR, AR, and live experience excellence." 
-        link="https://www.midwam.com/en/about"/>
-        <PortfolioCard title="Spray (Bluestar)" 
-        subtitle="Product Showcase / Startup" 
-        description="Modern single-page app presenting an AI-powered spray product using slick transitions and 3D mockups." 
-        link="https://spray-bluestar.vercel.app/"/>
-        <PortfolioCard title="Davis Grill" 
-        subtitle="Food & Beverage" 
-        description="Bringing restaurant e-commerce to life with online food ordering, menu exploration, and delivery integration." 
-        link="https://autopilot.io/"/>
-        <PortfolioCard title="Chatly - AI Chatbot" 
-        subtitle="Productivity / AI" 
-        description="A highly engaging AI chatbot that mimics human-like conversations using advanced natural language processing." 
-        link="https://autopilot.io/"/>
-        <PortfolioCard title="Vyro AI" 
-        subtitle="Art / Photo Editing" 
-        description="Using machine learning and neural style transfer to convert photos into stunning AI-generated artwork." 
-        link="https://autopilot.io/"/>
-        <PortfolioCard title="Vrikshaveda" 
-        subtitle="Ayurvedic / Organic" 
-        description="Organic skincare and health brand selling natural products via Shopify, featuring advanced product bundling." 
-        link="https://autopilot.io/"/>
-      </div>
-    </div>
-  )
-}
+    <section className="portfolio">
 
-export default portfolio
+      <div className="portfolio-header">
+        <span className="section-title">PORTFOLIO</span>
+
+        <h1 className="portfolio-title">Real Solution. Proven Scale</h1>
+
+        <p className="portfolio-description">
+          A showcase of digital architectures we've brought to life—where
+          precision meets aesthetic perfection.
+        </p>
+      </div>
+
+      <div className="portfolio-grid">
+        {visibleProjects.map((project) => (
+          <PortfolioCard key={project.id} {...project} />
+        ))}
+      </div>
+
+      {isMobile && (
+        <button
+          className={`portfolio-toggle ${expanded ? "expanded" : ""}`}
+          onClick={() => setExpanded((prev) => !prev)}
+        >
+          <span>
+            {expanded ? "Show Less" : `View All ${portfolioData.length} Projects`}
+          </span>
+          <span className="toggle-arrow">{expanded ? "↑" : "↓"}</span>
+        </button>
+      )}
+
+    </section>
+  );
+};
+
+export default Portfolio;

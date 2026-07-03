@@ -1,15 +1,40 @@
-import React from 'react'
-import "./portfolioCard.css"
+import "./portfolioCard.css";
 
-const portfolioCard = ({ title, subtitle, description, link }) => {
+const PortfolioCard = ({
+  id,
+  title,
+  subtitle,
+  description,
+  link,
+}) => {
   return (
-    <div className='portfoliocard-element'>
-      <h3 id="card-title">{title}</h3>
-      <span id="card-subtitle">{subtitle}</span>
-      <p>{description}</p>
-      <a href={link} target="_blank">Explore</a>
-    </div>
-  )
-}
+    <a
+      href={link}
+      className="portfolio-card"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="portfolio-number">
+        {String(id).padStart(2, "0")}
+      </span>
 
-export default portfolioCard
+      <h3 className="card-title">
+        {title}
+      </h3>
+
+      <span className="card-subtitle">
+        {subtitle}
+      </span>
+
+      <p className="card-description">
+        {description}
+      </p>
+
+      <span className="card-link">
+        View Project →
+      </span>
+    </a>
+  );
+};
+
+export default PortfolioCard;
