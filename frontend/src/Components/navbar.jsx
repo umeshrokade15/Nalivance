@@ -19,7 +19,7 @@ const Navbar = () => {
         <nav className={menuOpen ? "nav-open" : ""}>
           <ul>
             <li>
-              <Link to="footer-element" smooth duration={500} spy
+              <Link to="hero" smooth duration={500} spy
                 activeClass="active-link" offset={-90}
                 className="nav-link" onClick={closeMenu}>
                 HOME
@@ -27,7 +27,7 @@ const Navbar = () => {
             </li>
             <li>
               <Link to="services" smooth duration={500} spy
-                activeClass="active-link" offset={-60}
+                activeClass="active-link" offset={-40}
                 className="nav-link" onClick={closeMenu}>
                 SERVICES
               </Link>
@@ -41,14 +41,14 @@ const Navbar = () => {
             </li>
             <li>
               <Link to="methodology" smooth duration={500} spy
-                activeClass="active-link" offset={-90}
+                activeClass="active-link" offset={-40}
                 className="nav-link" onClick={closeMenu}>
                 APPROACH
               </Link>
             </li>
             <li>
               <Link to="about" smooth duration={500} spy
-                activeClass="active-link" offset={-50}
+                activeClass="active-link" offset={-90}
                 className="nav-link" onClick={closeMenu}>
                 ABOUT
               </Link>
