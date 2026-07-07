@@ -43,11 +43,11 @@ const contact = () => {
             <div className="contact-icon">
               <MapPin size={28}/>
             </div>
-            <h1>Headquaters</h1>
+            <h1>Headquarters</h1>
             <p>Pune, India</p>
           </div>
         </div>
-        <a href="https://forms.gle/pGgyLftxGDAPm2GHA" target="_blank" className='letstalk-anchor'>
+        <a href="https://forms.gle/pGgyLftxGDAPm2GHA" target="_blank" rel="noopener noreferrer" className='letstalk-anchor'>
           <div className="letstalk-grid"> 
             <div className='letstalk-btn'>
               <div className="contact-icon">

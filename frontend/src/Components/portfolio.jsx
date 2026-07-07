@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./portfolio.css";
-import PortfolioCard from "./PortfolioCard";
+import PortfolioCard from "./portfolioCard";
 import portfolioData from "./portfolioData";
 
 const Portfolio = () => {
