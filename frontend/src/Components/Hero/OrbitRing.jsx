@@ -39,7 +39,7 @@ export default function OrbitRing({
   orbitSpeed = 0.15,
 }) {
   const geo = useMemo(
-    () => new THREE.TorusGeometry(R, 0.037, 18, 300),
+    () => new THREE.TorusGeometry(R, 0.037, 18, 128),
     []
   );
 
@@ -48,10 +48,11 @@ export default function OrbitRing({
   useFrame((_, delta) => {
     if (orbitRef.current) {
       // Rotate the ENTIRE orbital plane
+      const WORLD_Y = new THREE.Vector3(0, 1, 0);
       orbitRef.current.rotateOnWorldAxis(
-        new THREE.Vector3(0, 1, 0),
+        WORLD_Y,
         delta * orbitSpeed
-      );
+);
     }
   });
 

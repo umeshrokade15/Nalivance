@@ -39,6 +39,7 @@ export default function Hero() {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             className="btn-primary"
+            onClick={() => window.open("https://forms.gle/pGgyLftxGDAPm2GHA", "_blank")}
           >
             Start Your Project →
           </motion.button>
@@ -95,12 +96,6 @@ export default function Hero() {
   color="#ffffff"
 />
 
-<directionalLight
-  position={[-6, 3, -5]}
-  intensity={0.4}
-  color="#ffe8b0"
-/>
-
 <pointLight
   position={[0, 2, 6]}
   intensity={2.5}
@@ -116,7 +111,7 @@ export default function Hero() {
             dampingFactor={0.08}
             autoRotate={false}
           />
-          <EffectComposer multisampling={8}>
+          <EffectComposer multisampling={2}>
   <Bloom
     intensity={0.35}
     luminanceThreshold={0.65}

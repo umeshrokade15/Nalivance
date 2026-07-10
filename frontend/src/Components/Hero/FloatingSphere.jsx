@@ -21,7 +21,7 @@ export default function FloatingSphere() {
           temporalDistortion={0}
           backside
           samples={8}
-          resolution={512}
+          resolution={360}
         />
       </mesh>
 
