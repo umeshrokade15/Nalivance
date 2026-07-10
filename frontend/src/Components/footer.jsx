@@ -32,7 +32,7 @@ const Footer = () => {
             </span>
 
             <span className="footer-links">
-              • Powered by VP Creative Studio
+              {/* • Powered by VP Creative Studio */}
             </span>
           </div>
       </div>
