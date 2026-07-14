@@ -43,16 +43,20 @@ export default function OrbitRing({
     []
   );
 
+  // Create this only once
+  const WORLD_Y = useMemo(
+    () => new THREE.Vector3(0, 1, 0),
+    []
+  );
+
   const orbitRef = useRef();
 
   useFrame((_, delta) => {
     if (orbitRef.current) {
-      // Rotate the ENTIRE orbital plane
-      const WORLD_Y = new THREE.Vector3(0, 1, 0);
       orbitRef.current.rotateOnWorldAxis(
         WORLD_Y,
         delta * orbitSpeed
-);
+      );
     }
   });
 

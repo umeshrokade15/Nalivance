@@ -7,9 +7,10 @@ import {
   EffectComposer,
   Bloom,
 } from "@react-three/postprocessing";
-import "./Hero.css";
+import "./hero.css";
 
 export default function Hero() {
+  const isMobile = window.innerWidth <= 768;
   return (
     <section className="hero">
       <div className="hero-left">
@@ -72,7 +73,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
+      {!isMobile && (
       <div className="hero-right">
         <Canvas
           camera={{
@@ -90,17 +91,17 @@ export default function Hero() {
         >
           <ambientLight intensity={0.25} />
 
-<directionalLight
-  position={[8, 6, 6]}
-  intensity={3.2}
-  color="#ffffff"
-/>
+          <directionalLight
+            position={[8, 6, 6]}
+            intensity={3.2}
+            color="#ffffff"
+          />
 
-<pointLight
-  position={[0, 2, 6]}
-  intensity={2.5}
-  color="#ffffff"
-/>
+          <pointLight
+            position={[0, 2, 6]}
+            intensity={2.5}
+            color="#ffffff"
+          />
 
           <AtomScene />
 
@@ -112,15 +113,16 @@ export default function Hero() {
             autoRotate={false}
           />
           <EffectComposer multisampling={2}>
-  <Bloom
-    intensity={0.35}
-    luminanceThreshold={0.65}
-    luminanceSmoothing={0.85}
-    mipmapBlur
-  />
-</EffectComposer>
+            <Bloom
+              intensity={0.35}
+              luminanceThreshold={0.65}
+              luminanceSmoothing={0.85}
+              mipmapBlur
+            />
+          </EffectComposer>
         </Canvas>
       </div>
+      )}
     </section>
   );
 }

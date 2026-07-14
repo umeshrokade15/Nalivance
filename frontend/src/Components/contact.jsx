@@ -4,8 +4,6 @@ import Map from '../assets/World-map.jpg'
 import {
   Mail,
   MapPin,
-  Link,
-  Share2,
   ArrowRight,
   Coffee,
 } from "lucide-react";

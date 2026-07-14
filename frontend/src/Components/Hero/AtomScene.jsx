@@ -8,7 +8,7 @@ const D = Math.PI / 180;
 function ResponsiveAtom() {
   const { size } = useThree();
 
-  let scale = 0.8;
+  let scale = 0.95;
 
   if (size.width < 480) {
     scale = 0.42;
