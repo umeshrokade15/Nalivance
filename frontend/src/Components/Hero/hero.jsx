@@ -1,16 +1,21 @@
+import { useState, useEffect, lazy, Suspense } from "react";
 import { motion } from "framer-motion";
-import { Canvas } from "@react-three/fiber";
-import { Environment, OrbitControls } from "@react-three/drei";
 import { Link } from "react-scroll";
-import AtomScene from "./AtomScene";
-import {
-  EffectComposer,
-  Bloom,
-} from "@react-three/postprocessing";
 import "./hero.css";
 
+const HeroScene = lazy(() => import("./HeroScene"));
+
 export default function Hero() {
-  const isMobile = window.innerWidth <= 768;
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 768
+  );
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <section className="hero">
       <div className="hero-left">
@@ -75,52 +80,9 @@ export default function Hero() {
       </div>
       {!isMobile && (
       <div className="hero-right">
-        <Canvas
-          camera={{
-            position: [0, 0, 8],
-            fov: 40,
-          }}
-          gl={{
-            antialias: true,
-            alpha: true,
-          }}
-          onCreated={({ gl, scene }) => {
-            gl.setClearColor(0x000000, 0);
-            scene.background = null;
-          }}
-        >
-          <ambientLight intensity={0.25} />
-
-          <directionalLight
-            position={[8, 6, 6]}
-            intensity={3.2}
-            color="#ffffff"
-          />
-
-          <pointLight
-            position={[0, 2, 6]}
-            intensity={2.5}
-            color="#ffffff"
-          />
-
-          <AtomScene />
-
-          <OrbitControls
-            enableZoom={false}
-            enablePan={false}
-            enableDamping
-            dampingFactor={0.08}
-            autoRotate={false}
-          />
-          <EffectComposer multisampling={2}>
-            <Bloom
-              intensity={0.35}
-              luminanceThreshold={0.65}
-              luminanceSmoothing={0.85}
-              mipmapBlur
-            />
-          </EffectComposer>
-        </Canvas>
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
       </div>
       )}
     </section>

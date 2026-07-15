@@ -2,8 +2,6 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const R = 2.5;
-
 const GOLD = {
   color: "#D4A437",
   metalness: 1,
@@ -11,7 +9,7 @@ const GOLD = {
   envMapIntensity: 4,
 };
 
-function OrbitingSphere() {
+function OrbitingSphere({ radius, orbSize }) {
   const ref = useRef();
 
   useFrame(({ clock }) => {
@@ -19,8 +17,8 @@ function OrbitingSphere() {
 
     if (ref.current) {
       ref.current.position.set(
-        Math.cos(t) * R,
-        Math.sin(t) * R,
+        Math.cos(t) * radius,
+        Math.sin(t) * radius,
         0
       );
     }
@@ -28,7 +26,7 @@ function OrbitingSphere() {
 
   return (
     <mesh ref={ref}>
-      <sphereGeometry args={[0.12, 32, 32]} />
+      <sphereGeometry args={[orbSize, 16, 16]} />
       <meshStandardMaterial {...GOLD} />
     </mesh>
   );
@@ -37,10 +35,17 @@ function OrbitingSphere() {
 export default function OrbitRing({
   rotation,
   orbitSpeed = 0.15,
+  radius = 2.5,
+  // Proportional to radius by default (matches the original 2.5-radius
+  // ring's 0.037 tube / 0.12 orb), so a smaller radius automatically
+  // reads as a scaled-down copy instead of a small ring with a
+  // relatively chunky tube/orb. Pass explicit values to override.
+  tubeRadius = radius * 0.0148,
+  orbSize = radius * 0.048,
 }) {
   const geo = useMemo(
-    () => new THREE.TorusGeometry(R, 0.037, 18, 128),
-    []
+    () => new THREE.TorusGeometry(radius, tubeRadius, 12, 64),
+    [radius, tubeRadius]
   );
 
   // Create this only once
@@ -66,7 +71,7 @@ export default function OrbitRing({
         <meshStandardMaterial {...GOLD} />
       </mesh>
 
-      <OrbitingSphere />
+      <OrbitingSphere radius={radius} orbSize={orbSize} />
     </group>
   );
 }
