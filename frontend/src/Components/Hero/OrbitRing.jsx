@@ -36,10 +36,6 @@ export default function OrbitRing({
   rotation,
   orbitSpeed = 0.15,
   radius = 2.5,
-  // Proportional to radius by default (matches the original 2.5-radius
-  // ring's 0.037 tube / 0.12 orb), so a smaller radius automatically
-  // reads as a scaled-down copy instead of a small ring with a
-  // relatively chunky tube/orb. Pass explicit values to override.
   tubeRadius = radius * 0.0148,
   orbSize = radius * 0.048,
 }) {
@@ -48,7 +44,6 @@ export default function OrbitRing({
     [radius, tubeRadius]
   );
 
-  // Create this only once
   const WORLD_Y = useMemo(
     () => new THREE.Vector3(0, 1, 0),
     []

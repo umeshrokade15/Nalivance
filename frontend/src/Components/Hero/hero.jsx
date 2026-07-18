@@ -1,9 +1,22 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense, Component } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-scroll";
 import "./hero.css";
 
 const HeroScene = lazy(() => import("./HeroScene"));
+
+class SceneErrorBoundary extends Component {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error) {
+    console.error("3D scene failed:", error);
+  }
+  render() {
+    return this.state.hasError ? null : this.props.children;
+  }
+}
 
 export default function Hero() {
   const [isMobile, setIsMobile] = useState(
@@ -21,17 +34,8 @@ export default function Hero() {
       <div className="hero-left">
         <span className="eyebrow">DATA. STRATEGY. IMPACT.</span>
 
-        <h1>
-          Precision
-          <br />
-          Intelligence.
-          <br />
-          </h1>
-          <h1 id="golden-h1">
-          Limitless
-          <br />
-          Potential.
-        </h1>
+        <h1>Precision Intelligence.</h1>
+        <h1 id="golden-h1">Limitless Potential.</h1>
 
         <div className="hero-line" />
 
@@ -78,12 +82,15 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
       {!isMobile && (
-      <div className="hero-right">
-        <Suspense fallback={null}>
-          <HeroScene />
-        </Suspense>
-      </div>
+        <div className="hero-right">
+          <SceneErrorBoundary>
+            <Suspense fallback={null}>
+              <HeroScene />
+            </Suspense>
+          </SceneErrorBoundary>
+        </div>
       )}
     </section>
   );
